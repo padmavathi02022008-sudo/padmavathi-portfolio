@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padmavathi — Aspiring Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1e33;
+    --bg-2:#0e2540;
+    --grid:#15304d;
+    --surface:#102741;
+    --surface-2:#0d2136;
+    --border:#254a70;
+    --border-soft:#1c3a5c;
+    --text:#eaf1f8;
+    --text-muted:#8fa5bf;
+    --text-dim:#5f7793;
+    --teal:#5eead4;
+    --amber:#fbbf24;
+    --rose:#fb7185;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --maxw: 1040px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/48px 48px,
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  ::selection{background:var(--teal); color:var(--bg);}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,30,51,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;}
+  .brand{font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:0.02em; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); animation:blink 2.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .navlinks{display:flex; gap:26px; font-family:var(--mono); font-size:12.5px;}
+  .navlinks a{color:var(--text-muted); text-decoration:none; padding:4px 2px; border-bottom:1px solid transparent; transition:color .18s, border-color .18s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--teal); border-color:var(--teal);}
+  @media (max-width:640px){.navlinks{display:none;}}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:88px 0 64px; position:relative;}
+  .terminal{
+    font-family:var(--mono); font-size:14px; color:var(--text-muted);
+    background:var(--surface-2); border:1px solid var(--border-soft); border-radius:10px;
+    padding:14px 18px; display:inline-block; max-width:100%;
+  }
+  .terminal .prompt{color:var(--teal);}
+  .caret{display:inline-block; width:8px; height:16px; background:var(--amber); margin-left:2px; vertical-align:-3px; animation:caret 1s steps(1) infinite;}
+  @keyframes caret{0%,49%{opacity:1;} 50%,100%{opacity:0;}}
+
+  .hero-name{
+    font-family:var(--mono); font-weight:800; letter-spacing:-0.01em;
+    font-size:clamp(40px, 7vw, 76px); line-height:1.02; margin-top:28px;
+    color:var(--text);
+  }
+  .hero-role{
+    margin-top:14px; font-size:clamp(17px,2.4vw,21px); color:var(--teal); font-weight:600;
+    font-family:var(--sans);
+  }
+  .hero-desc{margin-top:16px; max-width:620px; color:var(--text-muted); font-size:15.5px;}
+  .hero-meta{
+    margin-top:22px; display:flex; flex-wrap:wrap; gap:10px 22px;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+  }
+  .hero-meta span{color:var(--amber);}
+
+  .hero-actions{margin-top:32px; display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:7px; border:1px solid var(--border);
+    display:inline-flex; align-items:center; gap:8px; transition:all .18s ease;
+  }
+  .btn-primary{background:var(--teal); color:#06231f; border-color:var(--teal);}
+  .btn-primary:hover{background:#7ff2df; transform:translateY(-1px);}
+  .btn-ghost{color:var(--text); background:transparent;}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-1px);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:32px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim); letter-spacing:0.08em;
+    text-transform:uppercase; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:"//"; color:var(--amber);}
+  h2.title{
+    font-family:var(--mono); font-weight:700; font-size:clamp(24px,3.4vw,32px);
+    margin-top:8px; color:var(--text);
+  }
+  h2.title .kw{color:var(--teal);}
+
+  /* ---------- SCHEMA CARD (signature element) ---------- */
+  .schema-card{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:12px;
+    overflow:hidden; transition:border-color .2s, transform .2s;
+  }
+  .schema-card:hover{border-color:var(--teal);}
+  .schema-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px 18px; background:var(--surface-2); border-bottom:1px solid var(--border-soft);
+    font-family:var(--mono); font-size:12.5px;
+  }
+  .schema-head .tname{color:var(--amber); font-weight:600;}
+  .schema-head .tcount{color:var(--text-dim);}
+  .schema-body{padding:16px 18px;}
+  .field-row{
+    display:grid; grid-template-columns:150px 1fr; gap:14px;
+    padding:9px 0; border-bottom:1px dashed var(--border-soft);
+    font-size:14px;
+  }
+  .field-row:last-child{border-bottom:none;}
+  .field-name{
+    font-family:var(--mono); font-size:12.5px; color:var(--teal); white-space:nowrap;
+  }
+  .field-name::before{content:"• ";color:var(--text-dim);}
+  .field-val{color:var(--text-muted);}
+  .field-val strong{color:var(--text); font-weight:600;}
+
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-family:var(--mono); font-size:11.5px; color:var(--text);
+    background:var(--surface-2); border:1px solid var(--border-soft); border-radius:5px;
+    padding:5px 9px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+
+  /* ---------- SKILLS GRID ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:720px){.skills-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PROJECTS ---------- */
+  .projects-list{display:flex; flex-direction:column; gap:22px;}
+
+  /* ---------- TWO COL (internship / education) ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){.two-col{grid-template-columns:1fr;}}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-list{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 24px;}
+  @media (max-width:600px){.ach-list{grid-template-columns:1fr;}}
+  .ach-list li{
+    font-family:var(--mono); font-size:13.5px; color:var(--text-muted);
+    padding:10px 0; border-bottom:1px dashed var(--border-soft);
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .ach-list li::before{content:"›"; color:var(--amber); font-weight:700;}
+
+  /* ---------- CAREER GOAL ---------- */
+  .goal-card{
+    border:1px solid var(--border-soft); border-radius:12px; padding:30px;
+    background:linear-gradient(135deg, rgba(94,234,212,0.06), rgba(251,191,36,0.04));
+    position:relative;
+  }
+  .goal-card .qmark{font-family:var(--mono); font-size:44px; color:var(--teal); opacity:0.5; line-height:1;}
+  .goal-card p{margin-top:6px; font-size:16px; color:var(--text); max-width:680px;}
+  .goal-card p.sub{margin-top:12px; color:var(--text-muted); font-size:14.5px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{max-width:560px;}
+  .contact-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 0; border-bottom:1px dashed var(--border-soft);
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-label{font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+  .contact-value a{
+    font-family:var(--mono); font-size:14px; color:var(--teal); text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .contact-value a:hover{border-color:var(--teal);}
+
+  footer{
+    border-top:1px solid var(--border-soft); padding:36px 0 48px; margin-top:20px;
+    text-align:center;
+  }
+  footer .tagline{font-family:var(--mono); font-size:14px; color:var(--amber); font-style:italic;}
+  footer .fine{margin-top:8px; font-family:var(--mono); font-size:11.5px; color:var(--text-dim);}
+
+  /* scroll reveal */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  :focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>padmavathi.dev</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <span class="prompt">&gt;</span> SELECT * FROM engineers WHERE name = 'Padmavathi';<span class="caret"></span>
+    </div>
+    <h1 class="hero-name">Padmavathi</h1>
+    <div class="hero-role">Computer Science Engineering Student · Aspiring Data Engineer</div>
+    <p class="hero-desc">I build practical software with C, C++, Python, Java, SQL and MongoDB — and I'm shaping that foundation into a career working with databases, data pipelines, and large-scale data systems.</p>
+    <div class="hero-meta">
+      <div>institution: <span>JNN Institute of Engineering</span></div>
+      <div>degree: <span>B.E. Computer Science &amp; Engineering</span></div>
+      <div>grad_year: <span>2029</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:padmavathi02022008@gmail.com">✉ Email me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/padmavathi" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/padmavathi02022008-sudo" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">01 — profile</div>
+      <h2 class="title">TABLE <span class="kw">about_me</span></h2>
+    </div>
+    <div class="schema-card reveal">
+      <div class="schema-head">
+        <span class="tname">about_me</span>
+        <span class="tcount">1 row</span>
+      </div>
+      <div class="schema-body">
+        <div class="field-row">
+          <div class="field-name">summary</div>
+          <div class="field-val">A motivated Computer Science Engineering student with a strong interest in <strong>data engineering</strong>, <strong>databases</strong>, and software development. I enjoy learning new technologies and applying them through practical projects.</div>
+        </div>
+        <div class="field-row">
+          <div class="field-name">projects_built</div>
+          <div class="field-val">An AI Chatbot, a Student Grade Tracker, and a Hotel Reservation System — each one sharpened my programming, database, and problem-solving skills.</div>
+        </div>
+        <div class="field-row">
+          <div class="field-name">currently</div>
+          <div class="field-val">Exploring technologies that help build scalable, efficient data solutions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">02 — capabilities</div>
+      <h2 class="title">TABLE <span class="kw">technical_skills</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">programming</span><span class="tcount">4 rows</span></div>
+        <div class="schema-body">
+          <div class="pill-row">
+            <span class="pill">C</span><span class="pill">C++</span><span class="pill">Python</span><span class="pill">Java</span>
+          </div>
+        </div>
+      </div>
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">databases</span><span class="tcount">2 rows</span></div>
+        <div class="schema-body">
+          <div class="pill-row">
+            <span class="pill">SQL</span><span class="pill">MongoDB</span>
+          </div>
+        </div>
+      </div>
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">web_technologies</span><span class="tcount">2 rows</span></div>
+        <div class="schema-body">
+          <div class="pill-row">
+            <span class="pill">HTML</span><span class="pill">CSS</span>
+          </div>
+        </div>
+      </div>
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">other_skills</span><span class="tcount">4 rows</span></div>
+        <div class="schema-body">
+          <div class="pill-row">
+            <span class="pill">Problem Solving</span><span class="pill">Programming Fundamentals</span><span class="pill">Database Management</span><span class="pill">Robotics &amp; Automation</span>
+          </div>
+        </div>
+      </div>
+      <div class="schema-card reveal" style="grid-column:1 / -1;">
+        <div class="schema-head"><span class="tname">currently_exploring</span><span class="tcount">4 rows · in_progress</span></div>
+        <div class="schema-body">
+          <div class="pill-row">
+            <span class="pill">Data Engineering</span><span class="pill">Data Processing</span><span class="pill">Database Systems</span><span class="pill">Data Pipelines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">03 — builds</div>
+      <h2 class="title">TABLE <span class="kw">projects</span></h2>
+    </div>
+    <div class="projects-list">
+
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">ai_chatbot</span><span class="tcount">id: 001</span></div>
+        <div class="schema-body">
+          <div class="field-row"><div class="field-name">stack</div><div class="field-val">Python · AI/ML concepts</div></div>
+          <div class="field-row"><div class="field-name">description</div><div class="field-val">An interactive chatbot that responds to user queries — built while exploring Python programming and the fundamentals of conversational AI.</div></div>
+          <div class="field-row"><div class="field-name">key_skills</div><div class="field-val"><div class="pill-row"><span class="pill">Python</span><span class="pill">Problem Solving</span><span class="pill">AI Concepts</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">student_grade_tracker</span><span class="tcount">id: 002</span></div>
+        <div class="schema-body">
+          <div class="field-row"><div class="field-name">stack</div><div class="field-val">C++ · SQL</div></div>
+          <div class="field-row"><div class="field-name">description</div><div class="field-val">A system to manage student academic records, calculating and organizing grades efficiently.</div></div>
+          <div class="field-row"><div class="field-name">key_skills</div><div class="field-val"><div class="pill-row"><span class="pill">C++</span><span class="pill">Data Management</span><span class="pill">SQL</span><span class="pill">Logical Problem Solving</span></div></div></div>
+        </div>
+      </div>
+
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">hotel_reservation_system</span><span class="tcount">id: 003</span></div>
+        <div class="schema-body">
+          <div class="field-row"><div class="field-name">stack</div><div class="field-val">Java · SQL</div></div>
+          <div class="field-row"><div class="field-name">description</div><div class="field-val">A reservation system that manages room bookings and customer information in an organized, database-backed workflow.</div></div>
+          <div class="field-row"><div class="field-name">key_skills</div><div class="field-val"><div class="pill-row"><span class="pill">Java</span><span class="pill">SQL</span><span class="pill">Database Management</span><span class="pill">Application Development</span></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">04 — background</div>
+      <h2 class="title">TABLE <span class="kw">experience</span></h2>
+    </div>
+    <div class="two-col">
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">internship</span><span class="tcount">1 row</span></div>
+        <div class="schema-body">
+          <div class="field-row"><div class="field-name">company</div><div class="field-val"><strong>Cognicrux</strong></div></div>
+          <div class="field-row"><div class="field-name">role</div><div class="field-val">Intern</div></div>
+          <div class="field-row"><div class="field-name">summary</div><div class="field-val">Gained practical exposure to the technology domain and a better understanding of professional development environments.</div></div>
+        </div>
+      </div>
+      <div class="schema-card reveal">
+        <div class="schema-head"><span class="tname">education</span><span class="tcount">1 row</span></div>
+        <div class="schema-body">
+          <div class="field-row"><div class="field-name">degree</div><div class="field-val"><strong>B.E., Computer Science &amp; Engineering</strong></div></div>
+          <div class="field-row"><div class="field-name">institution</div><div class="field-val">JNN Institute of Engineering</div></div>
+          <div class="field-row"><div class="field-name">grad_year</div><div class="field-val">Expected 2029</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:22px;"></div>
+
+    <div class="schema-card reveal">
+      <div class="schema-head"><span class="tname">achievements_activities</span><span class="tcount">5 rows</span></div>
+      <div class="schema-body">
+        <ul class="ach-list">
+          <li>Robotic Automation</li>
+          <li>C++ learning &amp; practical development</li>
+          <li>Japanese language learning</li>
+          <li>MongoDB learning</li>
+          <li>Participation in technical learning activities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">05 — direction</div>
+      <h2 class="title">TABLE <span class="kw">career_goal</span></h2>
+    </div>
+    <div class="goal-card reveal">
+      <div class="qmark">“</div>
+      <p>My goal is to build a career as a <strong>Data Engineer</strong> — working with databases, data processing, data pipelines, and large-scale data systems.</p>
+      <p class="sub">Focused on strengthening Python, SQL, databases, and data structures, and gaining practical experience through projects and continuous learning.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">06 — reach me</div>
+      <h2 class="title">TABLE <span class="kw">contact</span></h2>
+    </div>
+    <div class="schema-card contact-card reveal">
+      <div class="schema-head"><span class="tname">contact</span><span class="tcount">open to opportunities</span></div>
+      <div class="schema-body">
+        <div class="contact-row">
+          <span class="contact-label">email</span>
+          <span class="contact-value"><a href="mailto:padmavathi02022008@gmail.com">padmavathi02022008@gmail.com</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">linkedin</span>
+          <span class="contact-value"><a href="https://linkedin.com/in/padmavathi" target="_blank" rel="noopener">linkedin.com/in/padmavathi</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">github</span>
+          <span class="contact-value"><a href="https://github.com/padmavathi02022008-sudo" target="_blank" rel="noopener">github.com/padmavathi02022008-sudo</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="tagline">"Learning today, building tomorrow."</div>
+    <div class="fine">© 2026 Padmavathi · built with HTML, CSS &amp; a little SQL syntax</div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
